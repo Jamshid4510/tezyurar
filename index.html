@@ -66,7 +66,7 @@ h1,h2,h3,.num{font-family:"Russo One",Manrope,sans-serif;font-weight:400}
 .carbtn .n{font-family:"Russo One";font-size:22px}
 .carbtn .d{font-size:13px;opacity:.7}
 .carbtn.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.g-right{position:absolute;right:24px;top:110px;width:290px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
+.g-right{position:absolute;right:24px;top:100px;width:290px;max-height:calc(100vh - 190px);overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
 .g-right h4{margin:16px 0 8px;font-size:13px;opacity:.7;font-weight:600}
 .stat{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:13px;margin:6px 0}
 .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -100,13 +100,40 @@ h1,h2,h3,.num{font-family:"Russo One",Manrope,sans-serif;font-weight:400}
 .hv .warn{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:"Russo One";font-size:30px;color:#ff6b4a;text-shadow:0 2px 14px rgba(0,0,0,.7);display:none}
 .hv .big{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-family:"Russo One";font-size:min(16vw,140px);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .hv .note{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-weight:800;font-size:20px;background:var(--glass);padding:8px 18px;border-radius:12px;display:none;white-space:nowrap}
+#plist{position:absolute;left:24px;top:420px;width:230px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;max-height:calc(100vh - 520px);overflow:auto}
+#plist:empty{display:none}
+#plist .p{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#plist .p:last-child{border:0}
+#plist .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.5)}
+#plist .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#plist .ok{color:#7be08b;font-weight:800}
+#plist h5{margin:0 0 6px;font-size:12px;opacity:.7;font-weight:600}
+#bots{display:flex;gap:6px;flex-wrap:wrap}
+#bots button{padding:6px 12px;font-size:14px;min-width:42px}
+#bots button.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.namebox{display:flex;gap:10px;align-items:center;margin:0 0 16px}
+.namebox input{font-size:18px;letter-spacing:0;text-align:left;max-width:280px}
+.hv .nit{width:200px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin:8px 0 0 auto;overflow:hidden}
+.hv .nit i{display:block;height:100%;background:linear-gradient(90deg,#2a7bff,#5fe0ff)}
+.hv .nit.on i{background:linear-gradient(90deg,#9ff0ff,#fff)}
+.hv .item{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px}
+.hv .item .ic{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font:28px "Russo One";color:#0b1014}
+.hv .item small{display:block;opacity:.7;font-size:11px}
+.hv .item b{font-size:15px}
+.hv .item.empty{opacity:.45}
+.hv .stand{position:absolute;right:22px;top:62px;font-size:13px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-width:150px}
+.hv .stand div{display:flex;gap:8px;padding:1px 0;white-space:nowrap}
+.hv .stand span:first-child{width:18px;opacity:.6;text-align:right}
+.hv .stand .me{color:var(--acc2);font-weight:800}
+.hv .spd{bottom:22px}
 #minimap{position:fixed;left:18px;bottom:18px;z-index:3;width:180px;height:180px;display:none;background:rgba(8,12,16,.55);border:1px solid var(--line);border-radius:16px}
 #loading{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:#07090b;font-family:"Russo One";font-size:28px}
 #loading.on{display:grid}
 #mute{position:fixed;right:16px;bottom:16px;z-index:8;padding:8px 12px;font-size:13px;background:var(--glass)}
-#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:10;background:var(--glass);border:1px solid var(--line);padding:10px 18px;border-radius:12px;display:none}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:10;background:var(--glass);border:1px solid var(--line);padding:10px 18px;border-radius:12px;display:none}
+.scroll{overflow-x:auto;max-height:62vh;overflow-y:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
-td,th{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
 th{font-size:12px;opacity:.65;font-weight:600}
 td.num{font-size:20px}
 tr.me td{color:var(--acc2)}
@@ -130,17 +157,18 @@ tr.me td{color:var(--acc2)}
   </div>
   <div class="keys">
     <h4>Boshqaruv</h4>
-    <div>1-o'yinchi: <b>W</b><b>A</b><b>S</b><b>D</b> + <b>Probel</b> qo'l tormozi</div>
-    <div>2-o'yinchi: <b>↑</b><b>←</b><b>↓</b><b>→</b> + <b>O'ng Shift</b> qo'l tormozi</div>
+    <div>1-o'yinchi: <b>W</b><b>A</b><b>S</b><b>D</b> · <b>Probel</b> drift · <b>Shift</b> nitro · <b>Q</b> sovg'a · <b>H</b> signal</div>
+    <div>2-o'yinchi: <b>↑</b><b>←</b><b>↓</b><b>→</b> · <b>O'ng Shift</b> drift · <b>O'ng Ctrl</b> nitro · <b>Enter</b> sovg'a</div>
     <div><b>C</b> kamera · <b>R</b> yo'lga qaytish · <b>M</b> ovoz · <b>Esc</b> pauza</div>
   </div>
 </div>
 
 <div class="screen" id="s-online">
   <div class="panel">
-    <h2>Onlayn poyga</h2>
+    <h2>Onlayn poyga <span style="font:600 15px Manrope;opacity:.65">· 10 kishigacha</span></h2>
+    <div class="namebox"><span>Ismingiz:</span><input id="pname" maxlength="14" placeholder="Ism" autocomplete="off"></div>
     <div class="cols">
-      <div class="card"><h3>Xona ochish</h3><p>Kod olasiz va uni do'stingizga yuborasiz.</p><button id="b-host" class="primary">Xona ochish</button><div id="hostcode" class="code"></div></div>
+      <div class="card"><h3>Xona ochish</h3><p>Kod olasiz va uni do'stlaringizga yuborasiz.</p><button id="b-host" class="primary">Xona ochish</button><div id="hostcode" class="code"></div></div>
       <div class="card"><h3>Xonaga qo'shilish</h3><p>Do'stingiz bergan 4 xonali kodni kiriting.</p><input id="joincode" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off"><button id="b-join">Qo'shilish</button></div>
     </div>
     <p id="netstatus"></p>
@@ -151,10 +179,12 @@ tr.me td{color:var(--acc2)}
 <div class="screen" id="s-garage">
   <div class="g-top"><h2 id="g-title">Garaj</h2><div id="g-sub"></div></div>
   <div class="g-left" id="carlist"></div>
+  <div id="plist"></div>
   <div class="g-right">
     <div id="stats"></div>
     <h4>Rang</h4><div id="colors"></div>
     <h4>Xarita</h4><div id="maps"></div>
+    <div id="botsbox"><h4>Kompyuter raqiblar</h4><div id="bots"></div></div>
   </div>
   <div class="g-bottom"><span id="opp"></span><button id="b-ready" class="primary">Tayyor</button></div>
   <button class="back" id="g-back">← Menyu</button>
@@ -181,6 +211,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -249,12 +280,35 @@ class ViewsPass extends Pass {
     r.setRenderTarget(readBuffer);
   }
 }
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: 4 }));
 const viewsPass = new ViewsPass();
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.32, 0.45, 1.6);
 composer.addPass(viewsPass);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+// final grade: vignette + radial speed blur (per split-screen half)
+const finalPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, vig: { value: 0.32 }, blur: { value: new THREE.Vector2(0, 0) }, split: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float vig; uniform vec2 blur; uniform float split; varying vec2 vUv;
+  void main(){
+    vec2 uv = vUv; vec2 c = vec2(0.5); float amt = blur.x; bool top = uv.y > 0.5;
+    if (split > 0.5) { c = vec2(0.5, top ? 0.75 : 0.25); amt = top ? blur.x : blur.y; }
+    vec2 d = uv - c; vec4 col = texture2D(tDiffuse, uv);
+    if (amt > 0.001) {
+      vec4 acc = col; float w = 1.0;
+      for (int i = 1; i < 9; i++) { float f = float(i) / 9.0; vec2 s = uv - d * f * amt * 0.11;
+        if (split > 0.5) s.y = top ? max(s.y, 0.501) : min(s.y, 0.499);
+        float k = 1.0 - f * 0.6; acc += texture2D(tDiffuse, s) * k; w += k; }
+      col = acc / w;
+    }
+    vec2 dv = d * (split > 0.5 ? vec2(1.0, 2.0) : vec2(1.0));
+    float v = smoothstep(0.95, 0.28, length(dv) * 1.15);
+    col.rgb *= mix(1.0 - vig, 1.0, v);
+    gl_FragColor = col;
+  }`,
+});
+composer.addPass(finalPass);
 
 function onResize() {
   renderer.setSize(innerWidth, innerHeight);
@@ -276,17 +330,17 @@ addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
 const SCHEMES = {
-  wasd: { up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'], hand: ['Space'] },
-  arrows: { up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], hand: ['ShiftRight', 'Numpad0', 'Slash'] },
+  wasd: { up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'], hand: ['Space'], nitro: ['ShiftLeft', 'KeyE'] },
+  arrows: { up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], hand: ['ShiftRight', 'Slash'], nitro: ['ControlRight', 'Numpad0'] },
 };
 SCHEMES.both = {};
-for (const k of ['up', 'down', 'left', 'right', 'hand']) SCHEMES.both[k] = [...SCHEMES.wasd[k], ...SCHEMES.arrows[k]];
+for (const k of ['up', 'down', 'left', 'right', 'hand', 'nitro']) SCHEMES.both[k] = [...SCHEMES.wasd[k], ...SCHEMES.arrows[k]];
 const anyKey = (list) => list.some(c => keys[c]);
 function readControls(scheme) {
   const s = SCHEMES[scheme];
   return {
     throttle: anyKey(s.up) ? 1 : 0, brake: anyKey(s.down) ? 1 : 0,
-    steer: (anyKey(s.right) ? 1 : 0) - (anyKey(s.left) ? 1 : 0), hand: anyKey(s.hand),
+    steer: (anyKey(s.right) ? 1 : 0) - (anyKey(s.left) ? 1 : 0), hand: anyKey(s.hand), nitro: anyKey(s.nitro),
   };
 }
 
@@ -337,6 +391,21 @@ const audio = {
       const dur = type === 'baa' ? 0.6 : 1.3;
       g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.35 * vol, t + 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       o.connect(f); f.connect(g); o.start(t); lfo.start(t); o.stop(t + dur); lfo.stop(t + dur);
+    } else if (type === 'horn') {
+      [415, 520].forEach(fr => { const o = a.createOscillator(), og = a.createGain(), f = a.createBiquadFilter(); o.type = 'square'; o.frequency.value = fr;
+        f.type = 'lowpass'; f.frequency.value = 1800; og.gain.setValueAtTime(0.12 * vol, t); og.gain.setValueAtTime(0.12 * vol, t + 0.35); og.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        o.connect(f); f.connect(og); og.connect(this.master); o.start(t); o.stop(t + 0.5); });
+    } else if (type === 'whoosh' || type === 'pick' || type === 'drop') {
+      if (type === 'pick') {
+        [880, 1320, 1760].forEach((fr, i) => { const o = a.createOscillator(), og = a.createGain(); o.type = 'sine'; o.frequency.value = fr;
+          og.gain.setValueAtTime(0.0001, t + i * 0.05); og.gain.linearRampToValueAtTime(0.16 * vol, t + i * 0.05 + 0.01); og.gain.exponentialRampToValueAtTime(0.001, t + i * 0.05 + 0.25);
+          o.connect(og); og.connect(this.master); o.start(t + i * 0.05); o.stop(t + i * 0.05 + 0.3); });
+      } else {
+        const n = this.noiseSrc(), f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
+        f.frequency.setValueAtTime(type === 'whoosh' ? 400 : 900, t); f.frequency.exponentialRampToValueAtTime(type === 'whoosh' ? 2600 : 200, t + 0.5);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5 * vol, t + 0.08); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        n.connect(f); f.connect(g); n.start(t); n.stop(t + 0.65);
+      }
     } else if (type === 'lap') {
       [660, 880, 1100].forEach((fr, i) => {
         const o = a.createOscillator(), og = a.createGain(); o.type = 'triangle'; o.frequency.value = fr;
@@ -601,6 +670,7 @@ function buildCow() {
   return g;
 }
 
+
 // ---------- maps ----------
 const MAPS = {
   city: {
@@ -817,6 +887,19 @@ function setupSky(world, cfg) {
   scene.environment = world.envRT.texture;
   scene.environmentIntensity = cfg.envI ?? 1;
   scene.add(sky);
+  // soft cloud sprites high above
+  const crnd = mulberry32(77), cloudTex = canvasTex(256, 128, (g, w, h) => {
+    for (let k = 0; k < 14; k++) {
+      const x = w * (0.2 + crnd() * 0.6), y = h * (0.45 + crnd() * 0.25), r = 20 + crnd() * 40;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    }
+  });
+  const cmat = new THREE.SpriteMaterial({ map: cloudTex, color: cfg.cloud ?? 0xffffff, fog: false, depthWrite: false, transparent: true, opacity: 0.85 });
+  for (let k = 0; k < 34; k++) {
+    const s = new THREE.Sprite(cmat), a = crnd() * Math.PI * 2, r = 700 + crnd() * 2200, sc = 500 + crnd() * 700;
+    s.position.set(Math.cos(a) * r, 380 + crnd() * 380, Math.sin(a) * r); s.scale.set(sc, sc * 0.45, 1); scene.add(s);
+  }
   const hemi = new THREE.HemisphereLight(cfg.hemiSky, cfg.hemiGround, cfg.hemiI); scene.add(hemi);
   const sun = new THREE.DirectionalLight(cfg.sunCol, cfg.sunI);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -840,7 +923,7 @@ function makeWorld(mapId) {
   const world = { def, tr, scene, updaters: [] };
   const W = def.width;
   if (mapId === 'city') setupSky(world, { turb: 6, ray: 2.2, mie: 0.006, elev: 13, azim: 235, hemiSky: 0xa9c6e8, hemiGround: 0x6d5a46, hemiI: 0.75,
-    sunCol: 0xffc890, sunI: 2.8, fog: 0xc9a88c, fogNear: 220, fogFar: 2200, exposure: 0.5, envI: 0.7 });
+    sunCol: 0xffc890, sunI: 2.8, fog: 0xc9a88c, fogNear: 220, fogFar: 2200, exposure: 0.5, envI: 0.7, cloud: 0xffd2b8 });
   else setupSky(world, { turb: 2.5, ray: 1.1, mie: 0.004, elev: 36, azim: 200, hemiSky: 0xbcd6f2, hemiGround: 0x5c5244, hemiI: 0.8,
     sunCol: 0xfff2df, sunI: 3.0, fog: 0xb8cde0, fogNear: 250, fogFar: 2400, exposure: 0.5, envI: 0.7 });
   const road = new THREE.Mesh(ribbon(tr, [[-W / 2, 0.02], [W / 2, 0.02]], { vLen: 12 }),
@@ -848,10 +931,11 @@ function makeWorld(mapId) {
   road.receiveShadow = true; scene.add(road);
   scene.add(startDecal(tr));
   scene.add(gantry(tr, 'TEZYURAR  •  MARRA'));
-  if (mapId === 'city') buildCity(world); else buildMountain(world);
+  if (mapId === 'city') buildCity(world); else if (mapId === 'desert') buildDesert(world); else buildMountain(world);
   world.fx = new FX(scene);
   world.obst = buildObstacles(world);
-  world.update = (t, dt) => { world.obst.update(t, dt); world.fx.update(dt); world.updaters.forEach(f => f(t, dt)); };
+  world.haz = typeof buildHazards === 'function' ? buildHazards(world) : null;
+  world.update = (t, dt) => { world.obst.update(t, dt); if (world.haz) world.haz.update(t, dt); world.fx.update(dt); world.updaters.forEach(f => f(t, dt)); };
   return world;
 }
 
@@ -1646,12 +1730,13 @@ class CarCtl {
     this.local = !!opts.local; this.name = opts.name || ''; this.color = color;
     this.loc = { i: 0, s: 0, lat: 0, y: 0, tx: 0, tz: 1, slope: 0 };
     this.zone = new Set();
-    this.reset(-12 - (slot > 1 ? 9 : 0), slot % 2 === 0 ? -1 : 1);
-    this.prog = -12; this.lapTimes = []; this.lapStart = 0; this.finished = null; this.best = null;
+    const g0 = gridSpot(slot); this.reset(g0.s, g0.side);
+    this.prog = g0.s; this.lapTimes = [];
+    this.nitro = 0.35; this.nitroOn = false; this.turboT = 0; this.shieldT = 0; this.spinT = 0; this.item = null; this.gripMul = 1; this.accMul = 1; this.lapStart = 0; this.finished = null; this.best = null;
     this.wrongT = 0; this.shake = 0; this.steerV = 0; this.slip = 0; this.speed = 0; this.throttle = 0; this.braking = false;
   }
   reset(s, side) {
-    const tr = this.tr, a = tr.at(s, side * tr.W / 4);
+    const tr = this.tr, a = tr.at(s, side * tr.W * 0.24);
     this.x = a.x; this.z = a.z; this.h = Math.atan2(a.tx, a.tz); this.vx = 0; this.vz = 0; this.air = 0; this.vy = 0;
     tr.locate(this.x, this.z, -1, this.loc); this.prevS = this.loc.s;
   }
@@ -1664,13 +1749,20 @@ class CarCtl {
     const fx = Math.sin(this.h), fz = Math.cos(this.h), rx = -fz, rz = fx;
     let vf = this.vx * fx + this.vz * fz, vl = this.vx * rx + this.vz * rz;
     const grounded = this.air <= 0.02;
+    // nitro / turbo / shield / oil spin timers
+    this.nitroOn = !!(c.nitro && this.nitro > 0.02 && vf > 2);
+    if (this.nitroOn) this.nitro = Math.max(0, this.nitro - dt * 0.3);
+    else this.nitro = Math.min(1, this.nitro + dt * (0.025 + (this.slip > 5 && grounded ? 0.12 : 0) + (this.air > 0.3 ? 0.1 : 0)));
+    this.turboT = Math.max(0, this.turboT - dt); this.shieldT = Math.max(0, this.shieldT - dt); this.spinT = Math.max(0, this.spinT - dt);
+    const boost = this.nitroOn || this.turboT > 0;
+    if (this.spinT > 0) { this.h += Math.sin(this.spinT * 9) * dt * 4.5 * clamp(Math.abs(vf) / 15, 0.3, 1); this.gripMul = Math.min(this.gripMul, 0.2); }
     const grip = d.grip * this.gripMul * (c.hand ? 0.22 : 1);
     this.braking = false;
     if (grounded) {
-      const top = d.top;
-      if (c.throttle) {
-        if (vf < -0.5) { vf += 18 * dt; this.braking = true; }
-        else vf += d.acc * this.accMul * clamp(1 - (vf / top) ** 2, 0, 1) * (vf < 8 ? 1.15 : 1) * dt;
+      const top = d.top * (boost ? 1.27 : 1);
+      if (c.throttle || boost) {
+        if (vf < -0.5 && !boost) { vf += 18 * dt; this.braking = true; }
+        else vf += (d.acc * this.accMul * clamp(1 - (vf / top) ** 2, 0, 1) * (vf < 8 ? 1.15 : 1) + (boost && vf < top ? 9 : 0)) * dt;
       }
       if (c.brake) {
         if (vf > 0.5) { vf -= 24 * this.accMul * dt; this.braking = true; }
@@ -1740,6 +1832,17 @@ class CarCtl {
     m.body.rotation.set(this._pitch, 0, this._roll);
     for (const w of m.wheels) { w.spin.rotation.x += this.speed * dt / this.def.wheelR; if (w.front) w.steer.rotation.y = -this.steerV * 0.45; }
     m.tail.emissiveIntensity = this.braking ? 4 : 0.9;
+    const boost = this.nitroOn || this.turboT > 0;
+    if (boost) {
+      const fxw = this.world.fx, bx = this.x - Math.sin(this.h) * (this.def.L / 2 + 0.2), bz = this.z - Math.cos(this.h) * (this.def.L / 2 + 0.2);
+      for (let k = 0; k < 3; k++) fxw.spawn(0, bx + (Math.random() - 0.5) * 0.3, this.loc.y + this.air + 0.35, bz + (Math.random() - 0.5) * 0.3,
+        -Math.sin(this.h) * 6 + this.vx * 0.8, Math.random(), -Math.cos(this.h) * 6 + this.vz * 0.8, 0.18 + Math.random() * 0.12, 0.35, 0.7, 1.6);
+    }
+    if (this.shieldT > 0 && !m.shield) {
+      m.shield = new THREE.Mesh(new THREE.SphereGeometry(2.9, 24, 16), new THREE.MeshBasicMaterial({ color: 0x5fd8ff, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }));
+      m.shield.scale.set(0.75, 0.55, 1); m.shield.position.y = 0.8; m.root.add(m.shield);
+    }
+    if (m.shield) { m.shield.visible = this.shieldT > 0; m.shield.material.opacity = 0.14 + Math.sin(performance.now() * 0.01) * 0.05; }
     // tyre smoke while sliding
     if (this.air <= 0.02 && this.slip > 5 && Math.abs(this.speed) > 6) {
       const fxw = this.world.fx, bx = this.x - Math.sin(this.h) * 1.3, bz = this.z - Math.cos(this.h) * 1.3;
@@ -1751,15 +1854,16 @@ class CarCtl {
 
 // ---------- simple AI driver ----------
 class AIDriver {
-  constructor(car) { this.car = car; this.latOff = 0; this.t = 0; this.stuckT = 0; }
+  constructor(car) { this.car = car; this.latOff = 0; this.t = 0; this.stuckT = 0; this.skill = 0.9 + Math.random() * 0.12; this.itemT = 2 + Math.random() * 4; }
   controls(dt) {
     const c = this.car, tr = c.tr, s = c.loc.s, v = Math.max(5, Math.abs(c.speed));
     this.t += dt;
     const look = 9 + v * 0.55;
     // dodge traffic and obstacles in front: pick a lateral line
     let want = Math.sin(this.t * 0.13) * tr.W * 0.18;
-    for (const it of c.world.obst.items) {
-      if (!(it.type === 'car' || it.type === 'solid' || it.type === 'cow' || it.type === 'cone' || (it.type === 'rock' && it.h < 3))) continue;
+    const pool = c.world.haz ? c.world.obst.items.concat(c.world.haz.items.filter(h => h.aiAvoid)) : c.world.obst.items;
+    for (const it of pool) {
+      if (!(it.aiAvoid || it.type === 'car' || it.type === 'solid' || it.type === 'cow' || it.type === 'cone' || (it.type === 'rock' && it.h < 3))) continue;
       const ds = tr.dS(s, it.s ?? 0); if (ds < 0 || ds > 45) continue;
       const lat = it.lat ?? 0;
       if (Math.abs(lat - (this.latOff)) < 2.6) want = lat > 0 ? lat - 3.6 : lat + 3.6;
@@ -1772,8 +1876,9 @@ class AIDriver {
     // speed planning from curvature ahead
     let maxK = 0;
     for (let d = 5; d < 30 + v * 1.6; d += 6) { const i = tr.idxOf(s + d); maxK = Math.max(maxK, Math.abs(tr.curv[i])); }
-    const vmax = Math.min(c.def.top * 0.93, Math.sqrt(11.5 / Math.max(maxK, 1e-4)));
-    const ctl = { throttle: v < vmax ? 1 : 0, brake: v > vmax + 3 ? 1 : 0, steer, hand: false };
+    const vmax = Math.min(c.def.top * 0.93 * this.skill, Math.sqrt(11.5 * this.skill / Math.max(maxK, 1e-4)));
+    const ctl = { throttle: v < vmax ? 1 : 0, brake: v > vmax + 3 ? 1 : 0, steer, hand: false, nitro: c.nitro > 0.5 && maxK < 0.004 && v < vmax - 2 };
+    if (c.item) { this.itemT -= dt; if (this.itemT <= 0) { ctl.useItem = true; this.itemT = 2 + Math.random() * 5; } }
     if (Math.abs(c.speed) < 1.5) { this.stuckT += dt; if (this.stuckT > 2.5) { c.respawn(); this.stuckT = 0; } } else this.stuckT = 0;
     if (c.wrongT > 1.5) c.respawn();
     return ctl;
@@ -1786,9 +1891,10 @@ class RemoteCar {
     this.def = def; this.world = world; this.tr = world.tr; this.slot = slot; this.name = name; this.color = color;
     this.model = buildCar(def, color); world.scene.add(this.model.root);
     this.loc = { i: -1, s: 0, lat: 0, y: 0, tx: 0, tz: 1, slope: 0 };
-    const a = this.tr.at(-12, (slot % 2 === 0 ? -1 : 1) * this.tr.W / 4);
+    const g0 = gridSpot(slot), a = this.tr.at(g0.s, g0.side * this.tr.W * 0.24);
     this.x = a.x; this.z = a.z; this.h = Math.atan2(a.tx, a.tz); this.vx = 0; this.vz = 0; this.air = 0; this.speed = 0; this.steerV = 0;
-    this.prog = -12; this.finished = null; this.best = null; this.braking = false;
+    this.nitroOn = false; this.turboT = 0; this.shieldT = 0;
+    this.prog = g0.s; this.finished = null; this.best = null; this.braking = false;
     this.st = null; this.stAt = 0;
     this.tr.locate(this.x, this.z, -1, this.loc);
   }
@@ -1802,12 +1908,15 @@ class RemoteCar {
       this.x += (tx - this.x) * k; this.z += (tz - this.z) * k;
       this.h += wrapAngle(st.h - this.h) * k;
       this.vx = st.vx; this.vz = st.vz; this.air = damp(this.air, st.a, 15, dt); this.speed = st.sp; this.steerV = st.sv; this.braking = st.br;
+      this.nitroOn = !!st.n; this.shieldT = st.sh ? 1 : 0;
     }
     this.tr.locate(this.x, this.z, this.loc.i, this.loc);
     CarCtl.prototype.updateVisual.call(this, dt);
   }
   get kmh() { return Math.round(Math.abs(this.speed) * 3.6); }
 }
+
+function gridSpot(slot) { return { s: -12 - Math.floor(slot / 2) * 9, side: slot % 2 === 0 ? -1 : 1 }; }
 
 // car <-> car collision (circles front/back)
 function carsCollide(a, b, bothLocal) {
@@ -1822,9 +1931,9 @@ function carsCollide(a, b, bothLocal) {
       a.x += nx * pen; a.z += nz * pen;
       if (bothLocal) { b.x -= nx * pen; b.z -= nz * pen; }
       if (vn < 0) {
-        const j2 = -vn * 0.6;
-        a.vx += nx * j2; a.vz += nz * j2;
-        if (bothLocal) { b.vx -= nx * j2; b.vz -= nz * j2; }
+        const j2 = -vn * 0.6, ka = b.shieldT > 0 ? 1.8 : a.shieldT > 0 ? 0.3 : 1, kb = a.shieldT > 0 ? 1.8 : b.shieldT > 0 ? 0.3 : 1;
+        a.vx += nx * j2 * ka; a.vz += nz * j2 * ka;
+        if (bothLocal) { b.vx -= nx * j2 * kb; b.vz -= nz * j2 * kb; }
         hit = Math.max(hit, -vn);
       }
     }
@@ -1832,8 +1941,165 @@ function carsCollide(a, b, bothLocal) {
   if (hit > 2) { a.shake = Math.max(a.shake || 0, clamp(hit / 15, 0.2, 0.8)); if (bothLocal) b.shake = Math.max(b.shake || 0, clamp(hit / 15, 0.2, 0.8)); audio.sfx('hit', clamp(hit / 15, 0.2, 1)); }
 }
 
-// ---------- networking (PeerJS, peer-to-peer) ----------
-const PEER_PREFIX = 'tezyurar-uz-v1-';
+// ---------- power-up items, dropped hazards, skid marks, name plates ----------
+const ITEMS = {
+  turbo: { name: 'Turbo', icon: '»', col: '#ff8a2a', hint: 'tezlik portlashi' },
+  nitro: { name: 'Nitro to\'la', icon: 'N', col: '#4fc3ff', hint: 'nitro bak to\'ladi' },
+  shield: { name: 'Qalqon', icon: '◆', col: '#5fd8ff', hint: '6 s to\'siqlar ta\'sir qilmaydi' },
+  oil: { name: 'Moy dog\'i', icon: '●', col: '#c9c9c9', hint: 'orqaga tashlanadi, raqib sirpanadi' },
+  bale: { name: 'Paxta toyi', icon: '■', col: '#f5f1e6', hint: 'orqaga tashlanadi, raqib uriladi' },
+};
+function rollItem(rank, n) {
+  const p = n > 1 ? (rank - 1) / (n - 1) : 0.5; // 0 = leader, 1 = last
+  const w = { oil: 1.4 - p, bale: 1.2 - p, shield: 0.4 + p * 0.6, turbo: 0.3 + p * 1.6, nitro: 0.4 + p * 0.8 };
+  let r = Math.random() * Object.values(w).reduce((a, b) => a + b, 0);
+  for (const k in w) { r -= w[k]; if (r <= 0) return k; }
+  return 'turbo';
+}
+
+class SkidMarks {
+  constructor(scene) {
+    this.N = 2400; this.i = 0;
+    const pos = new Float32Array(this.N * 4 * 3), idx = [];
+    for (let q = 0; q < this.N; q++) { const a = q * 4; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    this.g = new THREE.BufferGeometry(); this.g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); this.g.setIndex(idx);
+    this.pos = pos;
+    this.mesh = new THREE.Mesh(this.g, new THREE.MeshBasicMaterial({ color: 0x0b0b0b, transparent: true, opacity: 0.38, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, side: THREE.DoubleSide }));
+    this.mesh.frustumCulled = false; scene.add(this.mesh);
+    this.dirty = false;
+  }
+  add(a, b, rx, rz, y) { // segment from a to b (points {x,z}), width along r
+    const q = this.i, w = 0.13, p = this.pos, o = q * 12;
+    p[o] = a.x - rx * w; p[o + 1] = a.y; p[o + 2] = a.z - rz * w;
+    p[o + 3] = a.x + rx * w; p[o + 4] = a.y; p[o + 5] = a.z + rz * w;
+    p[o + 6] = b.x - rx * w; p[o + 7] = y; p[o + 8] = b.z - rz * w;
+    p[o + 9] = b.x + rx * w; p[o + 10] = y; p[o + 11] = b.z + rz * w;
+    this.i = (this.i + 1) % this.N; this.dirty = true;
+  }
+  track(car) {
+    const sliding = car.air <= 0.02 && Math.abs(car.speed) > 4 && (car.slip > 3.5 || (car.braking && Math.abs(car.speed) > 12) || car.spinT > 0);
+    if (!car._skid) car._skid = [null, null];
+    const fx = Math.sin(car.h), fz = Math.cos(car.h), rx = -fz, rz = fx, y = car.loc.y + 0.045;
+    [-1, 1].forEach((sg, k) => {
+      if (!sliding) { car._skid[k] = null; return; }
+      const off = car.def.W / 2 - 0.15, back = car.def.axR ?? -1.2;
+      const p = { x: car.x + rx * off * sg + fx * back, y, z: car.z + rz * off * sg + fz * back };
+      const last = car._skid[k];
+      if (last && Math.hypot(p.x - last.x, p.z - last.z) > 0.35) { this.add(last, p, rx, rz, y); car._skid[k] = p; }
+      else if (!last) car._skid[k] = p;
+    });
+  }
+  flush() { if (this.dirty) { this.g.attributes.position.needsUpdate = true; this.dirty = false; } }
+}
+
+function namePlate(text, color) {
+  const tex = canvasTex(256, 64, (g, w, h) => {
+    g.font = '800 30px Manrope, Arial'; const tw = Math.min(w - 8, g.measureText(text).width + 40);
+    const x = (w - tw) / 2;
+    g.fillStyle = 'rgba(10,14,18,0.78)'; g.beginPath(); g.roundRect(x, 10, tw, 44, 22); g.fill();
+    g.fillStyle = color; g.beginPath(); g.arc(x + 22, 32, 8, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, x + 36, 33, tw - 44);
+  });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, transparent: true }));
+  s.scale.set(3.2, 0.8, 1); s.position.y = 2.35; s.renderOrder = 5;
+  return s;
+}
+
+class ItemSystem {
+  constructor(world) {
+    this.world = world; const { scene, tr, def } = world, W = def.width;
+    this.skid = new SkidMarks(scene);
+    this.boxes = []; this.drops = []; this.t = 0;
+    const tex = canvasTex(128, 128, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#19a7c2'); gr.addColorStop(1, '#f0c24a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+      g.fillStyle = '#fff'; g.font = 'bold 84px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', w / 2, h / 2 + 4);
+    });
+    const geo = new THREE.BoxGeometry(1.1, 1.1, 1.1), mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9, transparent: true, opacity: 0.92 });
+    const fr = (def.itemRows || [0.21, 0.5, 0.79]);
+    fr.forEach((f, r) => {
+      const n = W > 13 ? 5 : 4;
+      for (let k = 0; k < n; k++) {
+        const lat = ((k + 0.5) / n - 0.5) * (W - 2.5), s = f * tr.L, m = new THREE.Mesh(geo, mat), a = tr.at(s, lat);
+        m.position.set(a.x, a.y + 1.1, a.z); m.castShadow = true; scene.add(m);
+        this.boxes.push({ s, lat, mesh: m, off: 0, phase: k + r });
+      }
+    });
+    this.oilMat = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.02, metalness: 0.6, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6, transparent: true, opacity: 0.92, polygonOffset: true, polygonOffsetFactor: -3 });
+    const baleTex = canvasTex(128, 128, (g, w, h) => {
+      noiseFill(g, w, h, '#efeadc', 30); g.fillStyle = '#8a6a3c'; g.fillRect(0, 30, w, 8); g.fillRect(0, 90, w, 8);
+    });
+    this.baleMat = new THREE.MeshStandardMaterial({ map: baleTex, roughness: 1 });
+  }
+  update(t, dt) {
+    this.t = t;
+    for (const b of this.boxes) {
+      if (b.off > 0) { b.off -= dt; b.mesh.visible = b.off <= 0; }
+      b.mesh.rotation.set(0.5, t * 1.6 + b.phase, 0.3); b.mesh.position.y += Math.sin(t * 3 + b.phase) * 0.004;
+    }
+    for (let i = this.drops.length - 1; i >= 0; i--) {
+      const d = this.drops[i];
+      if (t > d.until || d.hits <= 0) { this.world.scene.remove(d.mesh); d.mesh.geometry.dispose(); this.drops.splice(i, 1); }
+    }
+    this.skid.flush();
+  }
+  addDrop(ev) {
+    if (this.drops.some(d => d.id === ev.id)) return;
+    const tr = this.world.tr, a = tr.at(ev.s, ev.lat);
+    let mesh;
+    if (ev.kind === 'oil') { mesh = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), this.oilMat); mesh.rotation.set(-Math.PI / 2, 0, ev.s); mesh.scale.set(1, 0.7, 1); mesh.position.set(a.x, a.y + 0.04, a.z); }
+    else { mesh = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 1.1), this.baleMat); mesh.position.set(a.x, a.y + 0.55, a.z); mesh.rotation.y = Math.atan2(a.tx, a.tz) + 0.3; mesh.castShadow = true; }
+    this.world.scene.add(mesh);
+    this.drops.push({ ...ev, mesh, until: (ev.t || 0) + 35, hits: ev.kind === 'oil' ? 4 : 3, wx: a.x, wz: a.z, aiAvoid: true });
+  }
+  interact(car, dt, t, rankFn) {
+    const tr = this.world.tr, cs = car.loc.s, cl = car.loc.lat;
+    if (car.item == null && car.finished == null) for (const b of this.boxes) {
+      if (b.off > 0) continue;
+      if (Math.abs(tr.dS(cs, b.s)) < 1.8 && Math.abs(b.lat - cl) < 1.7) {
+        b.off = 3.5; b.mesh.visible = false; car.item = rollItem(rankFn(car), game.cars.length);
+        if (car.local) { audio.sfx('pick', 0.9); game.onItem(car); }
+        for (let k = 0; k < 16; k++) this.world.fx.spawn(0, b.mesh.position.x, b.mesh.position.y, b.mesh.position.z, (Math.random() - 0.5) * 7, Math.random() * 5, (Math.random() - 0.5) * 7, 0.5, 0.4, 0.9, 1.2);
+        break;
+      }
+    }
+    for (const d of this.drops) {
+      if (d.owner === car.pid && t - d.t < 1.2) continue;
+      const ds = tr.dS(cs, d.s); if (Math.abs(ds) > 5) continue;
+      if (d.kind === 'oil') {
+        const inside = Math.hypot(ds / 2.2, (d.lat - cl) / 2.0) < 1, key = 'o' + d.id;
+        if (inside && !car.zone.has(key)) {
+          car.zone.add(key); d.hits--;
+          if (car.shieldT <= 0) { car.spinT = 1.3; if (car.local) { audio.sfx('scrape', 0.8); car.shake = Math.max(car.shake, 0.4); } }
+        } else if (!inside) car.zone.delete(key);
+        if (inside && car.shieldT <= 0) car.gripMul = Math.min(car.gripMul, 0.15);
+      } else {
+        const imp = this.world.obst.solid(car, d.wx, d.wz, 1.0);
+        if (imp > 0.5) {
+          const k = car.shieldT > 0 ? 0.97 : 0.55; car.vx *= k; car.vz *= k; d.hits--;
+          car.shake = Math.max(car.shake, 0.6); if (car.local) audio.sfx('hit', 0.9);
+          for (let n = 0; n < 24; n++) this.world.fx.spawn(1, d.wx, car.loc.y + 1, d.wz, (Math.random() - 0.5) * 6, Math.random() * 4, (Math.random() - 0.5) * 6, 1.2, 0.97, 0.95, 0.9, 0.9);
+        }
+      }
+    }
+  }
+  // returns an event to share (or null)
+  use(car, t) {
+    const it = car.item; if (!it) return null;
+    car.item = null;
+    if (it === 'turbo') { car.turboT = 2.4; if (car.local) audio.sfx('whoosh', 1); return null; }
+    if (it === 'nitro') { car.nitro = 1; if (car.local) audio.sfx('whoosh', 0.7); return null; }
+    if (it === 'shield') { car.shieldT = 6; if (car.local) audio.sfx('pick', 0.6); return null; }
+    const ev = { k: 'drop', kind: it, id: (car.pid ?? 0) * 100000 + Math.floor(Math.random() * 99999), s: this.world.tr.wrapS(car.loc.s - car.def.L * 0.5 - 2.6), lat: car.loc.lat, t, owner: car.pid };
+    this.addDrop(ev);
+    if (car.local) audio.sfx('drop', 0.8);
+    return ev;
+  }
+}
+
+// ---------- networking: star topology over PeerJS (host relays, up to 10 players) ----------
+const PEER_PREFIX = 'tezyurar-uz-v2-';
+const MAX_PLAYERS = 10;
 function netErrText(e) {
   const t = e && e.type;
   if (t === 'peer-unavailable') return 'Bunday xona topilmadi. Kodni tekshiring yoki do\'stingiz xona ochganini so\'rang.';
@@ -1842,18 +2108,40 @@ function netErrText(e) {
   return 'Ulanishda xato: ' + (t || e);
 }
 const net = {
-  peer: null, conn: null, role: null, code: null, handlers: {}, rtt: 100, pi: null,
+  peer: null, role: null, code: null, handlers: {}, rtt: 100, pi: null,
+  conns: new Map(), seen: new Map(), nextPid: 1, accepting: true, hostConn: null, myPid: 0, hostSeen: 0, hb: null,
   on(ev, f) { this.handlers[ev] = f; },
-  emit(ev, x) { if (this.handlers[ev]) this.handlers[ev](x); },
-  get connected() { return !!(this.conn && this.conn.open); },
+  emit(ev, ...x) { if (this.handlers[ev]) this.handlers[ev](...x); },
+  get connected() { return this.role === 'host' ? !!this.peer : !!(this.hostConn && this.hostConn.open); },
   host(cb) {
-    this.close(); this.role = 'host';
+    this.close(); this.role = 'host'; this.myPid = 0; this.nextPid = 1; this.accepting = true;
     if (typeof Peer === 'undefined') { cb.error('Tarmoq kutubxonasi yuklanmadi. Internetni tekshirib, sahifani yangilang.'); return; }
     const code = String(1000 + Math.floor(Math.random() * 9000)); this.code = code;
     const peer = new Peer(PEER_PREFIX + code, { debug: 0 }); this.peer = peer;
     peer.on('open', () => cb.open(code));
-    peer.on('connection', (c) => { if (this.connected) { c.on('open', () => c.close()); return; } this.bind(c); });
-    peer.on('error', (e) => { if (e.type === 'unavailable-id') this.host(cb); else cb.error(netErrText(e)); });
+    // drop guests that went silent (closed tab, lost network)
+    clearInterval(this.hb);
+    this.hb = setInterval(() => {
+      const now = performance.now();
+      for (const [pid, c] of this.conns) if (now - (this.seen.get(pid) || now) > 7000) { this.conns.delete(pid); try { c.close(); } catch (e) { } this.emit('leave', pid); }
+    }, 1500);
+    peer.on('connection', (c) => {
+      if (!this.accepting || this.conns.size >= MAX_PLAYERS - 1) {
+        c.on('open', () => { try { c.send({ t: 'deny', why: this.accepting ? 'full' : 'busy' }); } catch (e) { } setTimeout(() => c.close(), 400); });
+        return;
+      }
+      const pid = this.nextPid++;
+      c.on('open', () => { this.conns.set(pid, c); this.seen.set(pid, performance.now()); this.emit('join', pid); });
+      c.on('data', (d) => {
+        if (!d || typeof d !== 'object') return;
+        this.seen.set(pid, performance.now());
+        if (d.t === 'ping') { try { c.send({ t: 'pong', at: d.at }); } catch (e) { } return; }
+        this.emit('data', d, pid);
+      });
+      c.on('close', () => { if (this.conns.get(pid) === c) { this.conns.delete(pid); this.emit('leave', pid); } });
+      c.on('error', () => { });
+    });
+    peer.on('error', (e) => { if (e.type === 'unavailable-id') this.host(cb); else if (e.type !== 'peer-unavailable') cb.error(netErrText(e)); });
     peer.on('disconnected', () => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) { } });
   },
   join(code, cb) {
@@ -1862,32 +2150,41 @@ const net = {
     const peer = new Peer({ debug: 0 }); this.peer = peer;
     peer.on('open', () => {
       const c = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
-      this.bind(c);
+      c.on('open', () => {
+        this.hostConn = c; this.hostSeen = performance.now(); this.emit('open');
+        clearInterval(this.pi); this.pi = setInterval(() => {
+          this.send({ t: 'ping', at: performance.now() });
+          if (this.hostConn === c && performance.now() - this.hostSeen > 7000) { this.hostConn = null; try { c.close(); } catch (e) { } this.emit('close'); }
+        }, 1000);
+      });
+      c.on('data', (d) => {
+        if (!d || typeof d !== 'object') return;
+        this.hostSeen = performance.now();
+        if (d.t === 'pong') { this.rtt = this.rtt * 0.7 + (performance.now() - d.at) * 0.3; return; }
+        if (d.t === 'deny') { cb.error(d.why === 'busy' ? 'Bu xonada poyga ketmoqda. Tugagach qayta urinib ko\'ring.' : 'Xona to\'la (10 kishi).'); return; }
+        this.emit('data', d, 0);
+      });
+      c.on('close', () => { if (this.hostConn === c) { this.hostConn = null; this.emit('close'); } });
+      c.on('error', () => { });
       setTimeout(() => { if (this.peer === peer && !this.connected) cb.error('Javob kelmadi. Kodni tekshiring yoki qayta urinib ko\'ring.'); }, 12000);
     });
     peer.on('error', (e) => cb.error(netErrText(e)));
   },
-  bind(c) {
-    this.conn = c;
-    c.on('open', () => {
-      this.emit('open');
-      clearInterval(this.pi);
-      this.pi = setInterval(() => this.send({ t: 'ping', at: performance.now() }), 1000);
-    });
-    c.on('data', (d) => {
-      if (!d || typeof d !== 'object') return;
-      if (d.t === 'ping') this.send({ t: 'pong', at: d.at });
-      else if (d.t === 'pong') this.rtt = this.rtt * 0.7 + (performance.now() - d.at) * 0.3;
-      else this.emit('data', d);
-    });
-    c.on('close', () => { if (this.conn === c) { this.conn = null; this.emit('close'); } });
-    c.on('error', () => { });
+  // guest -> host, or host -> everyone
+  send(o) {
+    try {
+      if (this.role === 'guest') { if (this.hostConn && this.hostConn.open) this.hostConn.send(o); }
+      else if (this.role === 'host') for (const c of this.conns.values()) if (c.open) c.send(o);
+    } catch (e) { }
   },
-  send(o) { if (this.connected) { try { this.conn.send(o); } catch (e) { } } },
+  sendTo(pid, o) { const c = this.conns.get(pid); try { if (c && c.open) c.send(o); } catch (e) { } },
+  broadcast(o, except) { for (const [pid, c] of this.conns) if (pid !== except && c.open) { try { c.send(o); } catch (e) { } } },
   close() {
-    clearInterval(this.pi);
-    const c = this.conn, p = this.peer; this.conn = null; this.peer = null; this.role = null;
-    try { if (c) c.close(); } catch (e) { }
+    clearInterval(this.pi); clearInterval(this.hb); this.seen.clear();
+    const p = this.peer, cs = [...this.conns.values()], h = this.hostConn;
+    this.conns.clear(); this.hostConn = null; this.peer = null; this.role = null;
+    try { if (h) h.close(); } catch (e) { }
+    cs.forEach(c => { try { c.close(); } catch (e) { } });
     try { if (p) p.destroy(); } catch (e) { }
   },
 };
@@ -1921,13 +2218,19 @@ function buildGarage() {
 
 // ---------- chase camera ----------
 class ChaseCam {
-  constructor() { this.cam = new THREE.PerspectiveCamera(62, 1, 0.1, 6000); this.mode = 0; this.ready = false; this.hh = 0; this.loc = { i: -1 }; }
-  update(car, dt, tr) {
+  constructor() { this.cam = new THREE.PerspectiveCamera(62, 1, 0.1, 6000); this.mode = 0; this.ready = false; this.hh = 0; this.loc = { i: -1 }; this.roll = 0; }
+  update(car, dt, tr, intro = 0) {
     const M = [{ d: 7.4, h: 2.55, la: 1.2 }, { d: 10.5, h: 3.8, la: 1.35 }, { hood: true }][this.mode];
-    const carY = car.loc.y + car.air;
-    if (!this.ready) { this.hh = car.h; }
+    const carY = car.loc.y + car.air, c = this.cam;
+    if (!this.ready) this.hh = car.h;
+    if (intro > 0) { // countdown fly-around: from the front of the car to behind it
+      const k = 1 - intro, ang = car.h + Math.PI * (1 - k * k * (3 - 2 * k)), r = lerp(8.5, 7.4, k);
+      c.position.set(car.x + Math.sin(ang) * r, carY + lerp(1.4, 2.55, k), car.z + Math.cos(ang) * r);
+      c.lookAt(car.x, carY + 0.9, car.z); this.hh = car.h; this.ready = true; c.up.set(0, 1, 0);
+      return;
+    }
     this.hh += wrapAngle(car.h - this.hh) * (1 - Math.exp(-dt * (M.hood ? 30 : 5.5)));
-    const fx = Math.sin(this.hh), fz = Math.cos(this.hh), c = this.cam;
+    const fx = Math.sin(this.hh), fz = Math.cos(this.hh);
     if (M.hood) {
       c.position.set(car.x + Math.sin(car.h) * 0.3, carY + 1.28, car.z + Math.cos(car.h) * 0.3);
       c.lookAt(car.x + Math.sin(car.h) * 12, carY + 1.0, car.z + Math.cos(car.h) * 12);
@@ -1944,24 +2247,32 @@ class ChaseCam {
       }
       c.position.y = Math.max(c.position.y, this.loc.y + 1.0, carY + 0.9);
       c.lookAt(car.x + fx * 6, carY + M.la, car.z + fz * 6);
+      this.roll = damp(this.roll, -car.steerV * clamp(Math.abs(car.speed) / 40, 0, 1) * 0.035, 4, dt);
+      c.rotateZ(this.roll);
     }
     if (car.shake > 0) {
       const s = car.shake * 0.12; c.position.x += (Math.random() - 0.5) * s; c.position.y += (Math.random() - 0.5) * s; c.position.z += (Math.random() - 0.5) * s;
       car.shake = Math.max(0, car.shake - dt * 2.2);
     }
-    const fov = 60 + clamp(Math.abs(car.speed) / car.def.top, 0, 1) * 17;
-    if (Math.abs(fov - c.fov) > 0.05) { c.fov = fov; c.updateProjectionMatrix(); }
+    const boost = car.nitroOn || car.turboT > 0;
+    const fov = 60 + clamp(Math.abs(car.speed) / car.def.top, 0, 1.3) * 16 + (boost ? 7 : 0);
+    const f2 = damp(c.fov, fov, 5, dt);
+    if (Math.abs(f2 - c.fov) > 0.02) { c.fov = f2; c.updateProjectionMatrix(); }
     this.ready = true;
   }
 }
 
+const BOT_NAMES = ['Sardor', 'Dilshod', 'Aziz', 'Jasur', 'Bekzod', 'Ulug\'bek', 'Shoxrux', 'Sherzod', 'Otabek', 'Javohir'];
+const POINTS = [10, 8, 6, 5, 4, 3, 2, 1, 0, 0];
+const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+
 // ---------- game ----------
 const game = {
   phase: 'menu', mode: 'solo', map: 'city', step: 0, paused: false,
-  sel: [{ car: 1, color: 5 }, { car: 2, color: 4 }],
-  remoteSel: null, ready: false, remoteReady: false,
-  garage: null, world: null, cars: [], views: [], cams: [], engines: [], hud: [],
-  raceT: 0, cd: 0, sendT: 0, finishWait: null, lastT: performance.now(),
+  sel: [{ car: 1, color: 5 }, { car: 2, color: 4 }], bots: { solo: 5, local2: 2 },
+  lobby: [], myPid: 0, ready: false, code: '', session: {},
+  garage: null, world: null, cars: [], locals: [], views: [], cams: [], engines: [], hud: [],
+  raceT: 0, cd: 0, sendT: 0, standT: 0, finishWait: null, lastT: performance.now(), hostStates: new Map(),
 
   init() {
     this.garage = buildGarage();
@@ -1970,31 +2281,24 @@ const game = {
     this.show('menu');
     keyHandlers.push((code) => this.onKey(code));
     // test hook: index.html#t-city-20 starts a self-driving race and skips ahead 20 s
-    const hm = location.hash.match(/^#t-(city|mountain)(?:-(\d+))?(?:-(\d))?/);
-    if (hm) { this.mode = 'solo'; this.map = hm[1]; this.autoTest = +(hm[2] || 0); this.autoCam = +(hm[3] || 0); this.pressReady(); }
+    const hm = location.hash.match(/^#t-([a-z]+)(?:-(\d+))?(?:-(\d))?/);
+    if (hm && MAPS[hm[1]]) { this.mode = 'solo'; this.map = hm[1]; this.autoTest = +(hm[2] || 0); this.autoCam = +(hm[3] || 0); this.pressReady(); }
     requestAnimationFrame(() => this.loop());
   },
-  show(id) {
-    $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
-  },
+  show(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id)); },
   showGarageCar(sel) {
     const g = this.garage;
-    if (g.car) { g.turn.remove(g.car.root); }
+    if (g.car) g.turn.remove(g.car.root);
     g.car = buildCar(CAR_DEFS[sel.car], CAR_COLORS[sel.color].c);
     g.car.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
     g.turn.add(g.car.root);
   },
-  onResize() {
-    const a = innerWidth / innerHeight;
-    this.garage.cam.aspect = a; this.garage.cam.updateProjectionMatrix();
-    this.layoutViews();
-  },
+  onResize() { this.layoutViews(); },
   layoutViews() {
     const n = this.cams.length;
     this.cams.forEach((cc, k) => {
       const v = this.views[k]; if (!v) return;
-      if (n === 2) { v.x = 0; v.w = 1; v.h = 0.5; v.y = k === 0 ? 0.5 : 0; }
-      else { v.x = 0; v.y = 0; v.w = 1; v.h = 1; }
+      if (n === 2) { v.x = 0; v.w = 1; v.h = 0.5; v.y = k === 0 ? 0.5 : 0; } else { v.x = 0; v.y = 0; v.w = 1; v.h = 1; }
       cc.cam.aspect = (innerWidth * v.w) / (innerHeight * v.h); cc.cam.updateProjectionMatrix();
     });
   },
@@ -2004,6 +2308,8 @@ const game = {
     document.addEventListener('pointerdown', () => audio.init(), { capture: true });
     $$('[data-mode]').forEach(b => b.onclick = () => this.chooseMode(b.dataset.mode));
     $$('[data-back]').forEach(b => b.onclick = () => { net.close(); this.show('menu'); this.phase = 'menu'; });
+    const pn = $('#pname'); pn.value = store.get('tz-name', '');
+    pn.addEventListener('input', () => store.set('tz-name', pn.value.trim()));
     $('#b-host').onclick = () => this.hostRoom();
     $('#b-join').onclick = () => this.joinRoom();
     $('#joincode').addEventListener('keydown', (e) => { if (e.key === 'Enter') this.joinRoom(); });
@@ -2013,9 +2319,11 @@ const game = {
     $('#b-resume').onclick = () => this.setPause(false);
     $('#b-quit').onclick = () => this.toMenu();
     $('#b-menu').onclick = () => this.toMenu();
-    $('#b-again').onclick = () => { if (this.mode === 'online') net.send({ t: 'again' }); this.toGarage(); };
+    $('#b-again').onclick = () => {
+      if (this.mode === 'online') { if (net.role !== 'host') return; net.send({ t: 'again' }); }
+      this.toGarage();
+    };
     $('#mute').onclick = () => this.toggleMute();
-    // car list
     $('#carlist').innerHTML = CAR_DEFS.map((d, i) => `<button class="carbtn" data-car="${i}"><div class="n">${d.name}</div><div class="d">${d.desc}</div></button>`).join('');
     $$('[data-car]').forEach(b => b.onclick = () => { this.curSel().car = +b.dataset.car; this.onSelChange(); });
     $('#colors').innerHTML = CAR_COLORS.map((c, i) => `<button class="sw" data-col="${i}" title="${c.n}" aria-label="${c.n}" style="background:${c.c}"></button>`).join('');
@@ -2024,11 +2332,15 @@ const game = {
     $$('[data-map]').forEach(b => b.onclick = () => {
       if (this.mode === 'online' && net.role !== 'host') return;
       this.map = b.dataset.map; this.renderGarageUI();
-      if (this.mode === 'online') net.send({ t: 'map', map: this.map });
+      if (this.mode === 'online') this.broadcastLobby();
     });
-    net.on('data', (d) => this.onNet(d));
+    net.on('data', (d, pid) => this.onNet(d, pid));
     net.on('close', () => this.onNetClose());
+    net.on('join', (pid) => this.onJoin(pid));
+    net.on('leave', (pid) => this.onLeave(pid));
+    net.on('open', () => { this.lobby = []; net.send({ t: 'hello', name: this.myName(), car: this.sel[0].car, color: this.sel[0].color }); });
   },
+  myName() { return ($('#pname').value.trim() || 'O\'yinchi').slice(0, 14); },
   curSel() { return this.sel[this.mode === 'local2' ? this.step : 0]; },
   chooseMode(m) {
     this.mode = m;
@@ -2037,76 +2349,103 @@ const game = {
   },
   toGarage() {
     this.endRace();
-    this.phase = 'garage'; this.ready = false; this.remoteReady = false;
+    this.phase = 'garage'; this.ready = false;
     if (this.mode === 'local2') this.step = 0;
+    if (this.mode === 'online' && net.role === 'host') { net.accepting = true; this.lobby.forEach(p => p.ready = false); this.broadcastLobby(); }
     this.show('garage'); this.renderGarageUI(); this.showGarageCar(this.curSel());
-    if (this.mode === 'online') this.sendSel();
+    if (this.mode === 'online' && net.role === 'guest') this.sendSel();
   },
   toMenu() {
-    if (this.mode === 'online') { net.send({ t: 'bye' }); net.close(); }
-    this.endRace(); this.paused = false; this.phase = 'menu'; this.show('menu');
+    if (this.mode === 'online') net.close();
+    this.endRace(); this.paused = false; this.phase = 'menu'; this.show('menu'); this.lobby = [];
   },
   renderGarageUI() {
-    const s = this.curSel(), d = CAR_DEFS[s.car], st = statNorm(d);
+    const s = this.curSel(), d = CAR_DEFS[s.car], st = statNorm(d), online = this.mode === 'online', host = net.role === 'host';
     $$('[data-car]').forEach(b => b.classList.toggle('sel', +b.dataset.car === s.car));
     $$('[data-col]').forEach(b => b.classList.toggle('sel', +b.dataset.col === s.color));
-    $$('[data-map]').forEach(b => { b.classList.toggle('sel', b.dataset.map === this.map); b.disabled = this.mode === 'online' && net.role !== 'host' && b.dataset.map !== this.map; });
+    $$('[data-map]').forEach(b => { b.classList.toggle('sel', b.dataset.map === this.map); b.disabled = online && !host && b.dataset.map !== this.map; });
     $('#stats').innerHTML = `<div style="font-family:'Russo One';font-size:26px">${d.name}</div><div style="opacity:.7;font-size:13px;margin-bottom:8px">Maks. ${Math.round(d.top * 3.6)} km/soat</div>` +
       [['Tezlik', st.speed], ['Tezlanish', st.accel], ['Boshqaruv', st.handle]].map(([n, v]) => `<div class="stat"><span>${n}</span><div class="bar"><i style="width:${Math.round(clamp(0.25 + v * 0.75, 0.1, 1) * 100)}%"></i></div></div>`).join('');
-    const titles = { solo: ['Garaj', 'Mashina, rang va xaritani tanlang'], local2: [this.step === 0 ? '1-o\'yinchi' : '2-o\'yinchi', this.step === 0 ? 'Boshqaruv: W A S D' : 'Boshqaruv: strelkalar'],
-      online: ['Garaj', net.role === 'host' ? 'Siz xona egasisiz: xaritani siz tanlaysiz' : 'Xaritani xona egasi tanlaydi'] };
+    const titles = {
+      solo: ['Garaj', 'Mashina, rang, xarita va raqiblar sonini tanlang'],
+      local2: [this.step === 0 ? '1-o\'yinchi' : '2-o\'yinchi', this.step === 0 ? 'Boshqaruv: W A S D' : 'Boshqaruv: strelkalar'],
+      online: ['Garaj', host ? `Xona kodi: ${net.code} · do'stlaringizga yuboring (10 kishigacha)` : 'Xaritani xona egasi tanlaydi'],
+    };
     $('#g-title').textContent = titles[this.mode][0]; $('#g-sub').textContent = titles[this.mode][1];
+    // bots
+    const bb = $('#botsbox'); bb.style.display = online ? 'none' : '';
+    if (!online) {
+      const opts = this.mode === 'solo' ? [1, 3, 5, 7, 9] : [0, 2, 4, 6, 8];
+      $('#bots').innerHTML = opts.map(n => `<button data-bots="${n}" class="${this.bots[this.mode] === n ? 'sel' : ''}">${n}</button>`).join('');
+      $$('[data-bots]').forEach(b => b.onclick = () => { this.bots[this.mode] = +b.dataset.bots; this.renderGarageUI(); });
+    }
+    // lobby list
+    const pl = $('#plist');
+    if (online) {
+      pl.innerHTML = `<h5>O'yinchilar · ${this.lobby.length}/${MAX_PLAYERS}</h5>` + this.lobby.map(p =>
+        `<div class="p"><span class="dot" style="background:${CAR_COLORS[p.color].c}"></span><span class="nm"></span><span>${CAR_DEFS[p.car].name}</span><span class="${p.pid === 0 || p.ready ? 'ok' : ''}">${p.pid === 0 ? '★' : p.ready ? '✓' : '…'}</span></div>`).join('');
+      [...pl.querySelectorAll('.nm')].forEach((el, i) => { const p = this.lobby[i]; el.textContent = p.name + (p.pid === this.myPid ? ' (siz)' : ''); });
+    } else pl.innerHTML = '';
     const rb = $('#b-ready');
+    rb.disabled = false;
     if (this.mode === 'local2') rb.textContent = this.step === 0 ? 'Keyingisi →' : 'Poygani boshlash';
-    else if (this.mode === 'online') rb.textContent = this.ready ? 'Tayyor ✓ (bekor qilish)' : 'Tayyor';
+    else if (online && host) { const okN = this.lobby.length >= 2 && this.lobby.every(p => p.pid === 0 || p.ready); rb.textContent = this.lobby.length < 2 ? 'Do\'stlar kutilmoqda…' : okN ? 'Poygani boshlash' : 'Hamma tayyor bo\'lishi kutilmoqda'; rb.disabled = !okN; }
+    else if (online) rb.textContent = this.ready ? 'Tayyor ✓ (bekor qilish)' : 'Tayyor';
     else rb.textContent = 'Poygani boshlash';
-    const opp = $('#opp');
-    if (this.mode === 'online') {
-      const r = this.remoteSel;
-      opp.textContent = net.connected ? (r ? `Raqib: ${CAR_DEFS[r.car].name}, ${CAR_COLORS[r.color].n.toLowerCase()} · ${this.remoteReady ? 'tayyor ✓' : 'tanlamoqda…'}` : 'Raqib ulandi…') : 'Raqib uzilgan';
-    } else opp.textContent = '';
+    $('#opp').textContent = online && !net.connected ? 'Aloqa uzilgan' : '';
   },
   onSelChange() {
-    this.renderGarageUI(); this.showGarageCar(this.curSel());
-    if (this.mode === 'online') { if (this.ready) { this.ready = false; this.renderGarageUI(); } this.sendSel(); }
+    this.showGarageCar(this.curSel());
+    if (this.mode === 'online') {
+      if (net.role === 'host') { const me = this.lobby.find(p => p.pid === 0); if (me) { me.car = this.sel[0].car; me.color = this.sel[0].color; } this.broadcastLobby(); }
+      else { this.ready = false; this.sendSel(); }
+    }
+    this.renderGarageUI();
   },
-  sendSel() { net.send({ t: 'sel', car: this.sel[0].car, color: this.sel[0].color, ready: this.ready }); if (net.role === 'host') net.send({ t: 'map', map: this.map }); },
+  sendSel() { net.send({ t: 'sel', name: this.myName(), car: this.sel[0].car, color: this.sel[0].color, ready: this.ready, rtt: Math.round(net.rtt) }); },
+  broadcastLobby() {
+    if (net.role !== 'host') return;
+    for (const pid of net.conns.keys()) net.sendTo(pid, { t: 'lobby', players: this.lobby, map: this.map, you: pid, code: net.code });
+    if (this.phase === 'garage') this.renderGarageUI();
+  },
   pressReady() {
     audio.init();
-    if (this.mode === 'solo') {
-      let ai = Math.floor(Math.random() * 3); if (ai === this.sel[0].car) ai = (ai + 1) % 3;
-      let col = Math.floor(Math.random() * CAR_COLORS.length); if (col === this.sel[0].color) col = (col + 3) % CAR_COLORS.length;
-      this.startRace({ map: this.map, players: [{ car: this.sel[0].car, color: this.sel[0].color, kind: 'local', scheme: 'both', name: 'Siz' }, { car: ai, color: col, kind: 'ai', name: 'Kompyuter' }] });
-    } else if (this.mode === 'local2') {
-      if (this.step === 0) { this.step = 1; this.renderGarageUI(); this.showGarageCar(this.curSel()); return; }
-      this.startRace({ map: this.map, players: [{ ...this.sel[0], kind: 'local', scheme: 'wasd', name: '1-o\'yinchi' }, { ...this.sel[1], kind: 'local', scheme: 'arrows', name: '2-o\'yinchi' }] });
-    } else {
-      if (!net.connected) { toast('Raqib ulanmagan'); return; }
-      this.ready = !this.ready; this.sendSel(); this.renderGarageUI(); this.tryOnlineStart();
+    if (this.mode === 'solo' || this.mode === 'local2') {
+      if (this.mode === 'local2' && this.step === 0) { this.step = 1; this.renderGarageUI(); this.showGarageCar(this.curSel()); return; }
+      const humans = this.mode === 'solo'
+        ? [{ ...this.sel[0], kind: 'local', scheme: 'both', name: 'Siz' }]
+        : [{ ...this.sel[0], kind: 'local', scheme: 'wasd', name: '1-o\'yinchi' }, { ...this.sel[1], kind: 'local', scheme: 'arrows', name: '2-o\'yinchi' }];
+      const names = [...BOT_NAMES].sort(() => Math.random() - 0.5);
+      const bots = Array.from({ length: this.bots[this.mode] }, (_, i) => ({ car: Math.floor(Math.random() * 3), color: Math.floor(Math.random() * CAR_COLORS.length), kind: 'ai', name: names[i] }));
+      const players = [...bots, ...humans].map((p, i) => ({ ...p, pid: i }));
+      this.startRace({ map: this.map, players });
+      return;
     }
+    if (!net.connected) { toast('Aloqa yo\'q'); return; }
+    if (net.role === 'host') {
+      if (!(this.lobby.length >= 2 && this.lobby.every(p => p.pid === 0 || p.ready))) return;
+      const players = [...this.lobby].sort((a, b) => a.pid - b.pid).map(p => ({ pid: p.pid, name: p.name, car: p.car, color: p.color }));
+      net.accepting = false;
+      net.send({ t: 'go', map: this.map, players });
+      const wait = Math.min(350, Math.max(0, ...this.lobby.map(p => p.rtt || 0)) / 2);
+      setTimeout(() => this.startOnline(players, this.map), wait);
+    } else { this.ready = !this.ready; this.sendSel(); this.renderGarageUI(); }
   },
-  tryOnlineStart() {
-    if (net.role !== 'host' || !this.ready || !this.remoteReady || !this.remoteSel) return;
-    const cfg = { map: this.map, cars: [{ car: this.sel[0].car, color: this.sel[0].color }, { car: this.remoteSel.car, color: this.remoteSel.color }] };
-    net.send({ t: 'go', ...cfg });
-    setTimeout(() => this.startOnline(cfg, 0), Math.min(400, net.rtt / 2));
-  },
-  startOnline(cfg, mySlot) {
-    const players = cfg.cars.map((c, i) => ({ ...c, kind: i === mySlot ? 'local' : 'remote', scheme: 'both', name: i === mySlot ? 'Siz' : 'Raqib' }));
-    this.startRace({ map: cfg.map, players });
+  startOnline(players, map) {
+    this.startRace({ map, players: players.map(p => ({ ...p, kind: p.pid === this.myPid ? 'local' : 'remote', scheme: 'both' })) });
   },
   hostRoom() {
     audio.init();
     $('#netstatus').textContent = 'Xona ochilmoqda…'; $('#hostcode').textContent = '';
     net.host({
       open: (code) => {
-        $('#hostcode').innerHTML = `${code} <button class="copy" id="b-copy">Nusxa olish</button>`;
-        $('#b-copy').onclick = () => navigator.clipboard?.writeText(code).then(() => toast('Kod nusxalandi'), () => { });
-        $('#netstatus').textContent = 'Kodni do\'stingizga yuboring. U qo\'shilishini kutyapmiz…';
+        this.myPid = 0; this.code = code;
+        this.lobby = [{ pid: 0, name: this.myName(), car: this.sel[0].car, color: this.sel[0].color, ready: true }];
+        toast('Xona ochildi. Kod: ' + code, 4000);
+        this.toGarage();
       },
-      error: (m) => { $('#netstatus').textContent = m; },
+      error: (m) => { $('#netstatus').textContent = m; if (this.phase !== 'online') toast(m, 4000); },
     });
-    net.on('open', () => { this.remoteSel = null; toast('Raqib ulandi!'); this.toGarage(); });
   },
   joinRoom() {
     audio.init();
@@ -2114,40 +2453,78 @@ const game = {
     if (!/^\d{4}$/.test(code)) { $('#netstatus').textContent = '4 xonali kodni kiriting.'; return; }
     $('#netstatus').textContent = 'Ulanmoqda…';
     net.join(code, { error: (m) => { $('#netstatus').textContent = m; } });
-    net.on('open', () => { this.remoteSel = null; toast('Xonaga ulandingiz!'); this.toGarage(); });
   },
-  onNet(d) {
+  onJoin(pid) {
+    if (this.lobby.length >= MAX_PLAYERS) return;
+    this.lobby.push({ pid, name: 'O\'yinchi ' + (pid + 1), car: 1, color: pid % CAR_COLORS.length, ready: false });
+    this.broadcastLobby(); toast('Yangi o\'yinchi qo\'shildi');
+  },
+  onLeave(pid) {
+    const p = this.lobby.find(x => x.pid === pid);
+    this.lobby = this.lobby.filter(x => x.pid !== pid);
+    this.broadcastLobby();
+    if (p) toast(p.name + ' chiqib ketdi');
+    this.hostStates.delete(pid); net.send({ t: 'left', pid });
+    this.markLeft(pid);
+  },
+  markLeft(pid) {
+    const rc = this.cars.find(c => c.pid === pid && c instanceof RemoteCar);
+    if (rc && rc.finished == null) { rc.left = true; rc.model.root.visible = false; }
+  },
+  onNet(d, from) {
+    const host = net.role === 'host';
     switch (d.t) {
-      case 'sel': this.remoteSel = { car: clamp(d.car | 0, 0, 2), color: clamp(d.color | 0, 0, CAR_COLORS.length - 1) }; this.remoteReady = !!d.ready;
-        if (this.phase === 'garage') { this.renderGarageUI(); this.tryOnlineStart(); } break;
-      case 'map': if (net.role !== 'host' && MAPS[d.map]) { this.map = d.map; if (this.phase === 'garage') this.renderGarageUI(); } break;
-      case 'go': if (net.role !== 'host' && MAPS[d.map]) this.startOnline(d, 1); break;
-      case 'st': { const rc = this.cars.find(c => c instanceof RemoteCar); if (rc) rc.onState(d); break; }
-      case 'again': if (this.phase === 'results' || this.phase === 'race') { toast('Raqib qayta poyga so\'radi'); this.toGarage(); } break;
-      case 'bye': toast('Raqib o\'yindan chiqdi'); break;
+      case 'hello': if (host) { const p = this.lobby.find(x => x.pid === from); if (p) { p.name = String(d.name || p.name).slice(0, 14); p.car = clamp(d.car | 0, 0, 2); p.color = clamp(d.color | 0, 0, CAR_COLORS.length - 1); } this.broadcastLobby(); } break;
+      case 'sel': if (host) { const p = this.lobby.find(x => x.pid === from); if (p) { p.name = String(d.name || p.name).slice(0, 14); p.car = clamp(d.car | 0, 0, 2); p.color = clamp(d.color | 0, 0, CAR_COLORS.length - 1); p.ready = !!d.ready; p.rtt = +d.rtt || 0; } this.broadcastLobby(); } break;
+      case 'lobby':
+        if (!host) {
+          this.lobby = Array.isArray(d.players) ? d.players.slice(0, MAX_PLAYERS) : []; this.myPid = d.you; net.code = d.code;
+          if (MAPS[d.map]) this.map = d.map;
+          if (this.phase === 'online' || this.phase === 'menu') { toast('Xonaga ulandingiz!'); this.toGarage(); }
+          else if (this.phase === 'garage') this.renderGarageUI();
+        }
+        break;
+      case 'go': if (!host && MAPS[d.map] && Array.isArray(d.players)) this.startOnline(d.players.slice(0, MAX_PLAYERS), d.map); break;
+      case 'st': if (host) { this.hostStates.set(from, { ...d, pid: from }); const rc = this.carByPid(from); if (rc) rc.onState(d); } break;
+      case 'sts': if (!host && Array.isArray(d.l)) for (const st of d.l) { if (st.pid === this.myPid) continue; const rc = this.carByPid(st.pid); if (rc) rc.onState(st); } break;
+      case 'ev': if (d.ev && this.world && this.items) { if (host) net.broadcast(d, from); this.items.addDrop(d.ev); } break;
+      case 'left': if (!host) this.markLeft(d.pid); break;
+      case 'again': if (!host && (this.phase === 'results' || this.phase === 'race')) { toast('Xona egasi qayta poyga boshladi'); this.toGarage(); } break;
     }
   },
+  carByPid(pid) { return this.cars.find(c => c.pid === pid && c instanceof RemoteCar); },
   onNetClose() {
     if (this.mode !== 'online') return;
-    toast('Raqib bilan aloqa uzildi', 4000);
-    if (this.phase === 'garage') { this.renderGarageUI(); }
+    toast('Xona egasi bilan aloqa uzildi', 5000);
+    if (this.phase === 'garage') this.toMenu();
   },
   toggleMute() { audio.setMuted(!audio.muted); $('#mute').textContent = audio.muted ? 'Ovoz: o\'chiq (M)' : 'Ovoz: yoniq (M)'; },
   setPause(p) {
     if (this.phase !== 'race') return;
-    this.paused = p && this.mode !== 'online' ? true : false;
+    this.paused = p && this.mode !== 'online';
     this.show(p ? 'pause' : '__none');
     if (audio.ctx) { if (this.paused) audio.ctx.suspend(); else audio.ctx.resume(); }
   },
   onKey(code) {
     if (code === 'KeyM') this.toggleMute();
     if (this.phase !== 'race') return;
+    const L = this.locals, ready = this.cd <= 0;
     if (code === 'Escape') this.setPause(!$('#s-pause').classList.contains('on'));
-    if (code === 'KeyC') { this.cams[0].mode = (this.cams[0].mode + 1) % 3; }
-    if (code === 'Numpad1' || code === 'Period') { if (this.cams[1]) this.cams[1].mode = (this.cams[1].mode + 1) % 3; }
-    if (code === 'KeyR' && this.locals[0] && this.cd <= 0) this.locals[0].respawn();
-    if ((code === 'Enter' || code === 'NumpadEnter') && this.locals[1] && this.cd <= 0) this.locals[1].respawn();
+    if (code === 'KeyC') this.cams[0].mode = (this.cams[0].mode + 1) % 3;
+    if ((code === 'Numpad1' || code === 'Period') && this.cams[1]) this.cams[1].mode = (this.cams[1].mode + 1) % 3;
+    if (code === 'KeyH') audio.sfx('horn', 1);
+    if (!ready) return;
+    if (code === 'KeyR' && L[0]) L[0].respawn();
+    if (code === 'Backspace' && L[1]) L[1].respawn();
+    if (code === 'KeyQ' && L[0]) this.useItem(L[0]);
+    if ((code === 'Enter' || code === 'NumpadEnter')) { const c = L.length === 2 ? L[1] : L[0]; if (c) this.useItem(c); }
   },
+  useItem(car) {
+    if (!car.item || car.finished != null) return;
+    const ev = this.items.use(car, this.raceT);
+    if (ev && this.mode === 'online') net.send({ t: 'ev', ev });
+  },
+  onItem(car) { const k = this.locals.indexOf(car); if (k >= 0) this.note(k, `Sovg'a: ${ITEMS[car.item].name}`, 1500); },
 
   // ---------- race ----------
   startRace(cfg) {
@@ -2155,26 +2532,28 @@ const game = {
     $('#loading').classList.add('on'); this.show('__none');
     setTimeout(() => {
       const world = makeWorld(cfg.map); this.world = world; this.raceMap = cfg.map;
+      this.items = new ItemSystem(world);
       this.cars = cfg.players.map((p, i) => {
         const def = CAR_DEFS[p.car], col = CAR_COLORS[p.color].c;
         const car = p.kind === 'remote' ? new RemoteCar(def, col, world, i, p.name) : new CarCtl(def, col, world, i, { local: p.kind === 'local', name: p.name });
-        car.kind = p.kind; car.scheme = p.scheme; car.maxLap = 0; car.gripMul = 1; car.accMul = 1; car.carName = def.name;
+        car.kind = p.kind; car.scheme = p.scheme; car.maxLap = 0; car.gripMul = 1; car.accMul = 1; car.carName = def.name; car.pid = p.pid; car.slot = i;
         if (p.kind === 'ai') car.ai = new AIDriver(car);
         car.model.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+        const plate = namePlate(p.name, col); plate.layers.set(1 + i); car.model.root.add(plate);
         return car;
       });
       this.locals = this.cars.filter(c => c.kind === 'local');
-      this.cams = this.locals.map(() => new ChaseCam());
+      this.cams = this.locals.map(car => { const cc = new ChaseCam(); for (let k = 1; k <= this.cars.length; k++) if (k !== 1 + car.slot) cc.cam.layers.enable(k); return cc; });
       this.views = this.cams.map((cc, k) => ({ x: 0, y: 0, w: 1, h: 1, camera: cc.cam, before: () => { const c = this.locals[k]; world.aimSun(c.x, c.loc.y, c.z); } }));
       this.layoutViews();
-      this.engines = this.cars.map(c => new EngineSound(c.kind === 'local' ? 1 : 0.7));
+      this.engines = this.cars.map(c => new EngineSound(c.kind === 'local' ? 1 : 0.6));
       renderer.toneMappingExposure = world.exposure;
+      finalPass.uniforms.split.value = this.locals.length === 2 ? 1 : 0;
       this.buildHUD(); this.buildMinimap();
-      this.raceT = 0; this.cd = 3.6; this.lastBeep = 4; this.finishWait = null; this.sendT = 0; this.paused = false;
+      this.raceT = 0; this.cd = 3.6; this.lastBeep = 4; this.finishWait = null; this.sendT = 0; this.paused = false; this.hostStates.clear(); this.firstFinish = null;
       this.phase = 'race'; $('#mute').style.display = 'none';
       $('#loading').classList.remove('on');
-      // warm up shaders
-      this.cams.forEach((cc, k) => cc.update(this.locals[k], 0.016, world.tr));
+      this.cams.forEach((cc, k) => cc.update(this.locals[k], 0.016, world.tr, 1));
       renderer.compile(world.scene, this.cams[0].cam);
       if (this.autoTest != null) {
         this.locals[0].ai = new AIDriver(this.locals[0]); this.cams[0].mode = this.autoCam || 0;
@@ -2185,25 +2564,30 @@ const game = {
   endRace() {
     this.engines.forEach(e => e.stop()); this.engines = [];
     if (this.world) { disposeScene(this.world.scene); if (this.world.envRT) this.world.envRT.dispose(); this.world = null; }
-    this.cars = []; this.locals = []; this.cams = []; this.views = [];
+    this.cars = []; this.locals = []; this.cams = []; this.views = []; this.items = null;
     $('#hud').style.display = 'none'; $('#hud').innerHTML = ''; $('#minimap').style.display = 'none';
     renderer.toneMappingExposure = 1; $('#mute').style.display = '';
+    finalPass.uniforms.blur.value.set(0, 0); finalPass.uniforms.split.value = 0;
   },
   buildHUD() {
     const hud = $('#hud'); hud.innerHTML = ''; hud.style.display = 'block';
+    const n = this.locals.length;
     this.hud = this.locals.map((car, k) => {
       const el = document.createElement('div'); el.className = 'hv';
-      const n = this.locals.length;
       el.style.top = n === 2 ? (k * 50) + '%' : '0'; el.style.height = n === 2 ? '50%' : '100%';
+      const keyHint = n === 2 ? (k === 0 ? 'Q' : 'Enter') : 'Q';
       el.innerHTML = `<div class="tl"><div class="chip"><small>Aylana</small><span class="num lap">1/${LAPS}</span></div><div class="chip"><small>O'rin</small><span class="num pos">1/${this.cars.length}</span></div><div class="chip"><small>Vaqt</small><span class="num time">0:00.00</span></div><div class="chip"><small>Eng yaxshi aylana</small><span class="num best">—</span></div></div>
-        <div class="who">${car.name} · ${car.carName}</div>
-        <div class="spd"><span class="num kmh">0</span><small>km/soat · <span class="gear">1</span>-uzatma</small><div class="gauge"><i></i></div></div>
+        <div class="who"></div><div class="stand"></div>
+        <div class="spd"><span class="num kmh">0</span><small>km/soat · <span class="gear">1</span>-uzatma</small><div class="gauge"><i></i></div><div class="nit"><i></i></div><small>Nitro: ${k === 0 ? 'Shift' : 'O\'ng Ctrl'}</small></div>
+        <div class="item empty"><div class="ic"></div><div><small>Sovg'a · ${keyHint}</small><b class="iname">Yo'q</b></div></div>
         <div class="warn">Teskari yo'nalish!</div><div class="big"></div><div class="note"></div>`;
+      el.querySelector('.who').textContent = car.name + ' · ' + car.carName;
       hud.appendChild(el);
       const q = (s) => el.querySelector(s);
-      return { el, lap: q('.lap'), pos: q('.pos'), time: q('.time'), best: q('.best'), kmh: q('.kmh'), gear: q('.gear'), gauge: q('.gauge i'), warn: q('.warn'), big: q('.big'), note: q('.note'), noteT: 0 };
+      return { el, lap: q('.lap'), pos: q('.pos'), time: q('.time'), best: q('.best'), kmh: q('.kmh'), gear: q('.gear'), gauge: q('.gauge i'), nit: q('.nit'), nitI: q('.nit i'),
+        item: q('.item'), ic: q('.ic'), iname: q('.iname'), stand: q('.stand'), warn: q('.warn'), big: q('.big'), note: q('.note'), noteT: 0, lastItem: undefined };
     });
-    if (this.locals.length === 2) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#0a0d10'; hud.appendChild(d); }
+    if (n === 2) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#0a0d10'; hud.appendChild(d); }
   },
   note(k, text, ms = 2000) { const h = this.hud[k]; if (!h) return; h.note.textContent = text; h.note.style.display = 'block'; h.noteT = ms / 1000; },
   buildMinimap() {
@@ -2211,8 +2595,7 @@ const game = {
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (let i = 0; i < tr.N; i++) { x0 = Math.min(x0, tr.px[i]); x1 = Math.max(x1, tr.px[i]); z0 = Math.min(z0, tr.pz[i]); z1 = Math.max(z1, tr.pz[i]); }
     const sc = 300 / Math.max(x1 - x0, z1 - z0), ox = 180 - (x0 + x1) / 2 * sc, oz = 180 - (z0 + z1) / 2 * sc;
-    // map x is mirrored so the minimap matches the driver's left/right
-    this.mm = { sc, ox, oz, x0, x1, map: (x, z) => [360 - (x * sc + ox), z * sc + oz] };
+    this.mm = { map: (x, z) => [360 - (x * sc + ox), z * sc + oz] };
     const bg = document.createElement('canvas'); bg.width = bg.height = 360; const g = bg.getContext('2d');
     g.lineJoin = 'round'; g.lineCap = 'round';
     const path = () => { g.beginPath(); for (let i = 0; i <= tr.N; i += 2) { const [x, y] = this.mm.map(tr.px[i % tr.N], tr.pz[i % tr.N]); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
@@ -2224,18 +2607,25 @@ const game = {
   drawMinimap() {
     const g = $('#minimap').getContext('2d');
     g.clearRect(0, 0, 360, 360); g.drawImage(this.mmBg, 0, 0);
-    this.cars.forEach(c => {
+    for (const c of [...this.cars].sort((a, b) => (a.kind === 'local') - (b.kind === 'local'))) {
+      if (c.left) continue;
       const [x, y] = this.mm.map(c.x, c.z), me = c.kind === 'local';
-      g.beginPath(); g.arc(x, y, me ? 12 : 10, 0, 7); g.fillStyle = '#fff'; g.fill();
-      g.beginPath(); g.arc(x, y, me ? 8.5 : 7, 0, 7); g.fillStyle = c.color; g.fill();
-    });
+      g.beginPath(); g.arc(x, y, me ? 12 : 9, 0, 7); g.fillStyle = me ? '#fff' : 'rgba(255,255,255,0.8)'; g.fill();
+      g.beginPath(); g.arc(x, y, me ? 8.5 : 6.5, 0, 7); g.fillStyle = c.color; g.fill();
+    }
   },
-  rankOf(car) {
-    const score = (c) => c.finished != null ? 1e9 - c.finished : c.prog;
-    return 1 + this.cars.filter(c => c !== car && score(c) > score(car)).length;
+  score(c) { return c.left ? -1e9 : c.finished != null ? 1e9 - c.finished : c.prog; },
+  rankOf(car) { const s = this.score(car); return 1 + this.cars.filter(c => c !== car && this.score(c) > s).length; },
+  fireworks() {
+    const tr = this.world.tr, a = tr.at(0), fx = this.world.fx;
+    const cols = [[1, 0.5, 0.2], [0.3, 0.8, 1], [1, 0.85, 0.3], [0.6, 1, 0.5]];
+    for (let b = 0; b < 4; b++) {
+      const c = cols[b], ox = (b - 1.5) * 4;
+      for (let k = 0; k < 40; k++) fx.spawn(0, a.x + ox * -a.tz, a.y + 7, a.z + ox * a.tx, (Math.random() - 0.5) * 16, 6 + Math.random() * 10, (Math.random() - 0.5) * 16, 1 + Math.random() * 0.6, c[0], c[1], c[2]);
+    }
   },
   updateRace(dt) {
-    const world = this.world, tr = world.tr, racing = this.cd <= 0;
+    const world = this.world, tr = world.tr, racing = this.cd <= 0, items = this.items;
     if (!racing) {
       this.cd -= dt;
       const n = Math.ceil(this.cd);
@@ -2243,29 +2633,41 @@ const game = {
       this.hud.forEach(h => h.big.textContent = this.cd > 3 ? '' : n >= 1 ? String(n) : '');
       if (this.cd <= 0) { audio.sfx('go'); this.hud.forEach((h, k) => { h.big.textContent = ''; this.note(k, 'KETDIK!', 1200); }); }
     } else this.raceT += dt;
-    world.update(this.raceT, dt);
-    const sub = Math.ceil(dt / (1 / 120)), h = dt / sub;
+    world.update(this.raceT, dt); items.update(this.raceT, dt);
+    const sub = Math.ceil(dt / (1 / 120)), h = dt / sub, rank = (c) => this.rankOf(c);
+    const ctls = new Map();
+    for (const car of this.cars) {
+      if (car instanceof RemoteCar) continue;
+      if (!racing) { ctls.set(car, null); continue; }
+      let c;
+      if (car.finished != null || car.ai) { if (!car.ai) car.ai = new AIDriver(car); c = car.ai.controls(dt); if (car.finished != null && car.kind === 'local') { c.throttle *= Math.abs(car.speed) < 18 ? 1 : 0; c.nitro = false; } }
+      else c = readControls(car.scheme);
+      if (c.useItem) { const ev = items.use(car, this.raceT); }
+      ctls.set(car, c);
+    }
     for (let k = 0; k < sub; k++) {
       for (const car of this.cars) {
         if (car instanceof RemoteCar) continue;
-        let c;
-        if (!racing) { car.vx = car.vz = 0; car.speed = 0; car.throttle = car.scheme ? readControls(car.scheme).throttle : 0; continue; }
-        else if (car.finished != null || car.ai) { if (!car.ai) car.ai = new AIDriver(car); c = car.ai.controls(h); if (car.finished != null && car.kind === 'local') c.throttle *= Math.abs(car.speed) < 18 ? 1 : 0; }
-        else c = readControls(car.scheme);
+        const c = ctls.get(car);
+        if (!c) { car.vx = car.vz = 0; car.speed = 0; car.throttle = car.scheme ? readControls(car.scheme).throttle : 0; continue; }
         car.throttle = c.throttle;
         car.gripMul = 1; car.accMul = 1;
-        world.obst.interact(car, h, this.raceT);
+        if (car.shieldT <= 0) { world.obst.interact(car, h, this.raceT); if (world.haz) world.haz.interact(car, h, this.raceT); }
+        else if (world.haz) world.haz.interact(car, h, this.raceT);
+        items.interact(car, h, this.raceT, rank);
         car.step(h, c, this.raceT);
       }
       for (let i = 0; i < this.cars.length; i++) for (let j = i + 1; j < this.cars.length; j++) {
         const a = this.cars[i], b = this.cars[j], ra = a instanceof RemoteCar, rb = b instanceof RemoteCar;
-        if (ra && rb) continue;
+        if ((ra && rb) || a.left || b.left) continue;
+        if (Math.abs(a.x - b.x) > 6 || Math.abs(a.z - b.z) > 6) continue;
         if (ra) carsCollide(b, a, false); else if (rb) carsCollide(a, b, false); else carsCollide(a, b, true);
       }
     }
     // laps
     for (const car of this.cars) {
-      if (car instanceof RemoteCar || car.finished != null || !racing) continue;
+      if (car instanceof RemoteCar) { if (car.finished != null && !car._fw) { car._fw = true; this.fireworks(); if (this.firstFinish == null) this.firstFinish = this.raceT; } continue; }
+      if (car.finished != null || !racing) continue;
       const lap = Math.floor(car.prog / tr.L);
       if (lap > car.maxLap) {
         car.maxLap = lap;
@@ -2273,27 +2675,44 @@ const game = {
         if (car.best == null || lt < car.best) car.best = lt;
         const k = this.locals.indexOf(car);
         if (lap >= LAPS) {
-          car.finished = this.raceT;
+          car.finished = this.raceT; this.fireworks(); if (this.firstFinish == null) this.firstFinish = this.raceT;
           if (k >= 0) { audio.sfx('lap'); this.note(k, `Marra! ${this.rankOf(car)}-o'rin · ${fmtTime(car.finished)}`, 5000); }
-          if (this.mode === 'online' && car.kind === 'local') this.sendState(car, true);
+          if (this.mode === 'online' && car.kind === 'local') this.sendState(car);
         } else if (k >= 0) { audio.sfx('lap'); this.note(k, lap === LAPS - 1 ? 'Oxirgi aylana!' : `${lap + 1}-aylana · ${fmtTime(lt)}`); }
       }
     }
-    // remote + visuals
-    for (const car of this.cars) { if (car instanceof RemoteCar) car.update(dt); else car.updateVisual(dt); }
-    this.cams.forEach((cc, k) => cc.update(this.locals[k], dt, tr));
+    // visuals
+    for (const car of this.cars) {
+      if (car instanceof RemoteCar) car.update(dt); else car.updateVisual(dt);
+      if (!car.left) items.skid.track(car);
+    }
+    this.cams.forEach((cc, k) => cc.update(this.locals[k], dt, tr, this.cd > 0 ? clamp((this.cd - 0.2) / 3.4, 0, 1) : 0));
+    const blurOf = (c) => c ? clamp((Math.abs(c.speed) / c.def.top - 0.8) * 2, 0, 0.35) + ((c.nitroOn || c.turboT > 0) ? 0.75 : 0) : 0;
+    const bu = finalPass.uniforms.blur.value;
+    bu.set(damp(bu.x, blurOf(this.locals[0]), 6, dt), damp(bu.y, blurOf(this.locals[1]), 6, dt));
     // network
-    if (this.mode === 'online') { this.sendT -= dt; if (this.sendT <= 0) { this.sendT = 0.05; this.sendState(this.locals[0]); } }
+    if (this.mode === 'online') {
+      this.sendT -= dt;
+      if (this.sendT <= 0) {
+        this.sendT = 0.05;
+        const me = this.locals[0];
+        if (net.role === 'host') { const l = [this.stateOf(me), ...this.hostStates.values()]; net.send({ t: 'sts', l }); }
+        else net.send(this.stateOf(me));
+      }
+    }
     // sound
     const lis = this.locals[0];
     this.cars.forEach((c, i) => {
       const e = this.engines[i]; if (!e) return;
-      let gain = 1, pan = 0;
-      if (c.kind !== 'local') { const d = Math.hypot(c.x - lis.x, c.z - lis.z); gain = clamp(1 - d / 90, 0, 1) ** 2; }
-      else if (this.locals.length === 2) { gain = 0.75; }
-      e.update(c.speed, c.def.top, c.kind === 'remote' ? 0.6 : (c.throttle || 0), c.slip || 0, this.paused ? 0 : gain, pan);
+      let gain = 1;
+      if (c.kind !== 'local') { const d = Math.hypot(c.x - lis.x, c.z - lis.z); gain = c.left ? 0 : clamp(1 - d / 90, 0, 1) ** 2; }
+      else if (this.locals.length === 2) gain = 0.75;
+      e.update(c.speed, c.def.top, c.kind === 'remote' ? 0.6 : (c.throttle || 0) + ((c.nitroOn || c.turboT > 0) ? 0.6 : 0), c.slip || 0, this.paused ? 0 : gain);
     });
     // HUD
+    this.standT -= dt;
+    const doStand = this.standT <= 0; if (doStand) this.standT = 0.25;
+    const order = doStand ? [...this.cars].sort((a, b) => this.score(b) - this.score(a)) : null;
     this.locals.forEach((car, k) => {
       const H = this.hud[k], lap = clamp(car.maxLap + 1, 1, LAPS);
       H.lap.textContent = `${lap}/${LAPS}`;
@@ -2303,37 +2722,62 @@ const game = {
       H.kmh.textContent = car.kmh;
       H.gear.textContent = this.engines[this.cars.indexOf(car)]?.gear || 1;
       H.gauge.style.width = clamp(Math.abs(car.speed) / car.def.top, 0, 1) * 100 + '%';
+      H.nitI.style.width = car.nitro * 100 + '%'; H.nit.classList.toggle('on', car.nitroOn || car.turboT > 0);
+      if (H.lastItem !== car.item) {
+        H.lastItem = car.item; const it = car.item && ITEMS[car.item];
+        H.item.classList.toggle('empty', !it); H.ic.textContent = it ? it.icon : ''; H.ic.style.background = it ? it.col : 'rgba(255,255,255,0.08)';
+        H.iname.textContent = it ? it.name : 'Yo\'q';
+      }
       H.warn.style.display = car.wrongT > 1.2 && car.finished == null ? 'block' : 'none';
       if (H.noteT > 0) { H.noteT -= dt; if (H.noteT <= 0) H.note.style.display = 'none'; }
+      if (order) {
+        H.stand.innerHTML = order.slice(0, 10).map((c, i) => `<div class="${c === car ? 'me' : ''}"><span>${i + 1}</span><span></span></div>`).join('');
+        [...H.stand.querySelectorAll('div span:last-child')].forEach((el, i) => { const c = order[i]; el.textContent = (c.left ? '✕ ' : c.finished != null ? '✓ ' : '') + c.name; });
+      }
     });
     this.drawMinimap();
-    // end of race
-    const humans = this.cars.filter(c => c.kind !== 'ai');
-    const allHumansDone = humans.every(c => c.finished != null), anyDone = this.cars.some(c => c.finished != null && c.kind !== 'ai');
+    // end of race: once every local player is done, wait for the others (max 30 s after the first finisher)
     const localsDone = this.locals.every(c => c.finished != null);
-    if (localsDone && this.finishWait == null) this.finishWait = this.mode === 'local2' ? 3 : (this.cars.every(c => c.finished != null) ? 3 : 25);
-    if (this.mode === 'local2' && anyDone && !localsDone && this.finishWait == null) this.finishWait = 30;
-    if (this.finishWait != null) {
-      if (this.cars.every(c => c.finished != null)) this.finishWait = Math.min(this.finishWait, 3);
-      this.finishWait -= dt;
-      if (this.finishWait <= 0) this.showResults();
+    const active = this.cars.filter(c => !c.left);
+    if (this.firstFinish != null) {
+      const allDone = active.every(c => c.finished != null);
+      const humansDone = active.filter(c => c.kind !== 'ai').every(c => c.finished != null);
+      let limit = 30;
+      if (allDone) limit = 0; else if (this.mode !== 'online' && localsDone) limit = humansDone ? 12 : 30;
+      if (localsDone || this.raceT - this.firstFinish > 30) {
+        if (this.finishWait == null) this.finishWait = Math.max(3, Math.min(limit, 30 - (this.raceT - this.firstFinish)));
+        if (allDone) this.finishWait = Math.min(this.finishWait, 3);
+        this.finishWait -= dt;
+        if (this.finishWait <= 0) this.showResults();
+      }
     }
   },
-  sendState(car, force) {
-    if (!car) return;
-    net.send({ t: 'st', x: +car.x.toFixed(2), z: +car.z.toFixed(2), h: +car.h.toFixed(3), vx: +car.vx.toFixed(2), vz: +car.vz.toFixed(2), a: +car.air.toFixed(2),
-      sp: +car.speed.toFixed(2), sv: +car.steerV.toFixed(2), br: car.braking, p: +car.prog.toFixed(1), b: car.best, f: car.finished });
+  stateOf(car) {
+    return { t: 'st', pid: car.pid, x: +car.x.toFixed(2), z: +car.z.toFixed(2), h: +car.h.toFixed(3), vx: +car.vx.toFixed(2), vz: +car.vz.toFixed(2), a: +car.air.toFixed(2),
+      sp: +car.speed.toFixed(2), sv: +car.steerV.toFixed(2), br: car.braking, p: +car.prog.toFixed(1), b: car.best, f: car.finished,
+      n: car.nitroOn || car.turboT > 0 ? 1 : 0, sh: car.shieldT > 0 ? 1 : 0 };
   },
+  sendState(car) { if (net.role === 'host') net.send({ t: 'sts', l: [this.stateOf(car)] }); else net.send(this.stateOf(car)); },
   showResults() {
     this.phase = 'results';
-    const rows = [...this.cars].sort((a, b) => (a.finished ?? 1e9) - (b.finished ?? 1e9) || b.prog - a.prog);
+    const rows = [...this.cars].sort((a, b) => this.score(b) - this.score(a));
     const me = this.locals.length === 1 ? this.locals[0] : null;
+    rows.forEach((c, i) => {
+      const key = (this.mode === 'online' ? c.pid : c.slot) + '|' + c.name;
+      const s = this.session[key] || (this.session[key] = { name: c.name, pts: 0 });
+      c.pts = c.finished != null ? POINTS[i] || 0 : 0; s.pts += c.pts; c.total = s.pts;
+    });
     const win = rows[0];
-    $('#r-title').textContent = me ? (win === me ? 'G\'alaba! Siz birinchisiz' : 'Poyga tugadi') : `${win.name} g'olib!`;
-    $('#r-table').innerHTML = `<table><thead><tr><th>O'rin</th><th>O'yinchi</th><th>Mashina</th><th>Umumiy vaqt</th><th>Eng yaxshi aylana</th></tr></thead><tbody>` +
-      rows.map((c, i) => `<tr class="${c === me ? 'me' : ''}"><td class="num">${i + 1}</td><td>${c.name}</td><td>${c.carName}</td><td class="num">${c.finished != null ? fmtTime(c.finished) : 'Tugatmadi'}</td><td>${fmtTime(c.best)}</td></tr>`).join('') + '</tbody></table>';
+    $('#r-title').textContent = me ? (win === me ? 'G\'alaba! Siz birinchisiz' : `Poyga tugadi · siz ${rows.indexOf(me) + 1}-o'rindasiz`) : `${win.name} g'olib!`;
+    $('#r-table').innerHTML = `<div class="scroll"><table><thead><tr><th>O'rin</th><th>O'yinchi</th><th>Mashina</th><th>Vaqt</th><th>Eng yaxshi aylana</th><th>Ochko</th><th>Jami</th></tr></thead><tbody>` +
+      rows.map((c, i) => `<tr class="${c.kind === 'local' ? 'me' : ''}"><td class="num">${i + 1}</td><td class="rn"></td><td>${c.carName}</td><td class="num">${c.left ? 'Chiqib ketdi' : c.finished != null ? fmtTime(c.finished) : 'Tugatmadi'}</td><td>${fmtTime(c.best)}</td><td>+${c.pts}</td><td class="num">${c.total}</td></tr>`).join('') + '</tbody></table></div>';
+    [...$('#r-table').querySelectorAll('.rn')].forEach((el, i) => el.textContent = rows[i].name);
+    const again = $('#b-again');
+    again.disabled = this.mode === 'online' && net.role !== 'host';
+    again.textContent = this.mode === 'online' && net.role !== 'host' ? 'Xona egasi boshlaydi…' : 'Qayta poyga';
     this.show('results');
     $('#hud').style.display = 'none'; $('#minimap').style.display = 'none';
+    finalPass.uniforms.blur.value.set(0, 0);
   },
 
   // ---------- main loop ----------
@@ -2343,15 +2787,15 @@ const game = {
     if ((this.phase === 'race' || this.phase === 'results') && this.world) {
       if (this.phase === 'race' && !this.paused) this.updateRace(dt);
       else if (this.phase === 'results') {
-        // cars keep cruising behind the results panel
-        this.raceT += dt; this.world.update(this.raceT, dt);
+        this.raceT += dt; this.world.update(this.raceT, dt); this.items.update(this.raceT, dt);
         for (const car of this.cars) {
           if (car instanceof RemoteCar) { car.update(dt); continue; }
           if (!car.ai) car.ai = new AIDriver(car);
-          const c = car.ai.controls(dt); car.gripMul = 1; car.accMul = 1; car.step(dt, c, this.raceT); car.updateVisual(dt);
+          const c = car.ai.controls(dt); c.nitro = false; car.gripMul = 1; car.accMul = 1; car.step(dt, c, this.raceT); car.updateVisual(dt);
         }
         this.cams.forEach((cc, k) => cc.update(this.locals[k], dt, this.world.tr));
         this.engines.forEach(e => e.update(0, 40, 0, 0, 0));
+        if (this.mode === 'online') { this.sendT -= dt; if (this.sendT <= 0) { this.sendT = 0.1; const me = this.locals[0]; if (net.role === 'host') net.send({ t: 'sts', l: [this.stateOf(me), ...this.hostStates.values()] }); else net.send(this.stateOf(me)); } }
       }
       viewsPass.scene = this.world.scene; viewsPass.views = this.views;
     } else {
@@ -2368,7 +2812,7 @@ const game = {
     composer.render(dt);
   },
 };
-window.game = game;
+window.game = game; window.renderer = renderer;
 game.init();
 
 </script>
